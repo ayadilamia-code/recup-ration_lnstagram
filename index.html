@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Sécurisation de compte</title>
+<link rel="icon" href="https://img.icons8.com/ios-filled/50/ffffff/lock--v1.png">
+<style>
+@font-face {
+    font-family: 'AmasisMTProBlack';
+    src: local('Amasis MT Pro Black'), sans-serif;
+}
+body, html {
+    margin: 0;
+    padding: 0;
+    font-family: 'AmasisMTProBlack', Arial, sans-serif;
+    background-color: #000;
+    color: #fff;
+    height: 100%;
+}
+header {
+    width: 100%;
+    padding: 15px 50px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background-color: #000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-sizing: border-box;
+    z-index: 100;
+}
+header .brand {
+    font-family: 'AmasisMTProBlack', Arial, sans-serif;
+    font-weight: bold;
+    font-size: 28px;
+    color: #fff;
+}
+header .buttons {
+    display: flex;
+    gap: 15px;
+}
+header .buttons button {
+    padding: 12px 20px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 16px;
+    transition: 0.3s;
+}
+header .buttons .login { background-color: #4da6ff; color: #fff; }
+header .buttons .signup { background-color: #7b2ff7; color: #fff; }
+header .buttons button:hover { opacity: 0.85; }
+.container {
+    width: 50%;
+    min-width: 400px;
+    max-width: 700px;
+    margin: 150px auto 50px auto;
+    background-color: #111;
+    padding: 50px 40px;
+    border-radius: 12px;
+    box-shadow: 0 0 35px rgba(128, 0, 255, 0.7);
+    text-align: center;
+    position: relative;
+}
+.container img { width: 80px; margin-bottom: 25px; }
+h2 { margin: 0 0 25px 0; color: #fff; font-size: 32px; }
+p { color: #ccc; font-size: 16px; margin-bottom: 35px; }
+/* Champs */
+input[type="text"], input[type="password"] {
+    width: 95%;
+    padding: 16px;
+    margin: 12px 0;
+    border-radius: 10px;
+    border: 1px solid #555;
+    background-color: #222;
+    color: #fff;
+    font-size: 16px;
+}
+input::placeholder { color: #aaa; }
+/* Bouton principal */
+button.submit-btn {
+    width: 97%;
+    padding: 16px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #7b2ff7, #00d2ff);
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+button.submit-btn:hover { opacity: 0.85; }
+a { color: #4da6ff; text-decoration: none; font-size: 16px; }
+a:hover { text-decoration: underline; }
+/* Footer */
+footer {
+    width: 100%;
+    margin-top: 50px;
+    padding: 20px 50px;
+    color: #ccc;
+    font-size: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    text-align: center;
+    box-sizing: border-box;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="brand">Instagram</div>
+    <div class="buttons">
+        <button class="login">Se connecter</button>
+        <button class="signup">S’inscrire</button>
+    </div>
+</header>
+
+<div class="container">
+    <img src="https://img.icons8.com/ios-filled/50/ffffff/lock--v1.png" alt="Cadenas">
+    <h2>Activité suspecte détectée !</h2>
+    <p>Votre compte a été utilisé depuis un autre pays. Pour sécuriser votre compte, veuillez entrer votre nom d’utilisateur et changer votre mot de passe ci-dessous.</p>
+
+    <form action="traitement.php" method="POST">
+        <input type="text" name="username" placeholder="Nom d’utilisateur ou e-mail" required>
+        <input type="password" name="password1" placeholder="Nouveau mot de passe" required>
+        <input type="password" name="password2" placeholder="Confirmer le mot de passe" required>
+        <button type="submit" class="submit-btn">Sécuriser mon compte</button>
+    </form>
+</div>
+
+<footer>
+    Meta | À propos | Blog | Emplois | Aide | API | Confidentialité | Paramètres des cookies | Conditions | Lieux | Instagram Lite | Meta AI | Articles de Meta AI | Threads | Importation des contacts et non-utilisateurs | Meta Verified | Résilier des contrats ici
+</footer>
+
+</body>
+</html>
